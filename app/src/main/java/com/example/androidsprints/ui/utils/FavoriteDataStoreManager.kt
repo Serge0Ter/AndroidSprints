@@ -2,11 +2,15 @@ package com.example.androidsprints.ui.utils
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class FavoriteDataStoreManager(context: Context) {
+@Singleton
+class FavoriteDataStoreManager @Inject constructor(@ApplicationContext context: Context) {
     private val dataStore = context.dataStore
 
     fun getFavoriteIdsFlow(): Flow<Set<String>> =

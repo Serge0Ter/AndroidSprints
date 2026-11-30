@@ -3,17 +3,13 @@ package com.example.androidsprints.app.navigation
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.androidsprints.app.di.FavoritesViewModelFactory
-import com.example.androidsprints.app.di.RecipeApplication
-import com.example.androidsprints.app.di.RecipeDetailsViewModelFactory
-import com.example.androidsprints.app.di.RecipesViewModelFactory
 import com.example.androidsprints.core.utils.NavArgs
 import com.example.androidsprints.features.categories.ui.CategoriesScreen
 import com.example.androidsprints.features.details.presentation.RecipeDetailsViewModel
@@ -28,7 +24,6 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun RecipesNavHost(
     modifier: Modifier = Modifier,
-    application: RecipeApplication,
     deepLink: Intent? = null,
     onDeepLink: () -> Unit = {},
     navController: NavHostController,
@@ -72,13 +67,8 @@ fun RecipesNavHost(
                 },
             )
         }
-        composable(Destination.Favorites.route) { backStackEntry ->
-            val viewModel: FavoritesViewModel = remember(backStackEntry) {
-                FavoritesViewModelFactory(
-                    application = application,
-                    repository = application.appContainer.recipesRepository
-                ).create()
-            }
+        composable(Destination.Favorites.route) {
+            val viewModel: FavoritesViewModel = hiltViewModel()
             FavoritesScreen(
                 viewModel = viewModel,
                 onRecipeClick = { recipeId ->
@@ -93,13 +83,8 @@ fun RecipesNavHost(
                 navArgument(NavArgs.CATEGORY_TITLE) { type = NavType.StringType },
                 navArgument(NavArgs.CATEGORY_IMAGE_URL) { type = NavType.StringType },
             )
-        ) { backStackEntry ->
-            val viewModel: RecipesViewModel = remember(backStackEntry) {
-                RecipesViewModelFactory(
-                    savedStateHandle = backStackEntry.savedStateHandle,
-                    repository = application.appContainer.recipesRepository
-                ).create()
-            }
+        ) {
+            val viewModel: RecipesViewModel = hiltViewModel()
             RecipesScreen(
                 onRecipeClick = { recipeId ->
                     navController.navigate(Destination.RecipeDetails.createRoute(recipeId))
@@ -110,14 +95,8 @@ fun RecipesNavHost(
         composable(
             route = Destination.RecipeDetails.route,
             arguments = listOf(navArgument(NavArgs.RECIPE_ID) { type = NavType.IntType })
-        ) { backStackEntry ->
-            val viewModel: RecipeDetailsViewModel = remember(backStackEntry) {
-                RecipeDetailsViewModelFactory(
-                    application = application,
-                    savedStateHandle = backStackEntry.savedStateHandle,
-                    repository = application.appContainer.recipesRepository
-                ).create()
-            }
+        ) {
+            val viewModel: RecipeDetailsViewModel = hiltViewModel()
             RecipeDetailsScreen(viewModel = viewModel)
 
         }

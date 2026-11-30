@@ -1,9 +1,8 @@
 package com.example.androidsprints.features.details.presentation
 
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.androidsprints.core.utils.NavArgs
 import com.example.androidsprints.data.repository.RecipesRepository
@@ -11,6 +10,7 @@ import com.example.androidsprints.features.details.presentation.model.RecipeDeta
 import com.example.androidsprints.features.recipes.presentation.model.toUiModel
 import com.example.androidsprints.ui.theme.Dimens
 import com.example.androidsprints.ui.utils.FavoriteDataStoreManager
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -18,13 +18,14 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class RecipeDetailsViewModel(
-    application: Application,
+@HiltViewModel
+class RecipeDetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: RecipesRepository,
-) : AndroidViewModel(application) {
-    private val favoriteManager = FavoriteDataStoreManager(application)
+    private val favoriteManager: FavoriteDataStoreManager
+) : ViewModel() {
     private val userPortions = MutableStateFlow<Int?>(null)
     private val recipeId: Int? = savedStateHandle.get<Int>(NavArgs.RECIPE_ID)
     val uiState: StateFlow<RecipeDetailsUiState> = recipeId?.let { id ->
