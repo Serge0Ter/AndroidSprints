@@ -6,7 +6,6 @@ import com.example.androidsprints.core.network.NetworkConfig
 import com.example.androidsprints.core.network.api.RecipeApiService
 import com.example.androidsprints.core.utils.Constants
 import com.example.androidsprints.data.database.RecipesDatabase
-import com.example.androidsprints.data.repository.RecipesRepositoryImpl
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -42,8 +41,4 @@ class AppContainer(context: Context) {
 
     val apiService = retrofit.create(RecipeApiService::class.java)
     val recipesDatabase = RecipesDatabase.buildDatabase(context = context)
-    val recipesRepository = RecipesRepositoryImpl(
-        apiService = apiService,
-        database = recipesDatabase
-    )
 }

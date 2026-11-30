@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.rememberNavController
-import com.example.androidsprints.app.di.RecipeApplication
 import com.example.androidsprints.app.navigation.BottomNavigation
 import com.example.androidsprints.app.navigation.Destination
 import com.example.androidsprints.app.navigation.RecipesNavHost
@@ -35,7 +34,6 @@ fun RecipesApp(
             favoriteDataStoreManager
                 .getFavoriteCountFlow()
         }.collectAsState(initial = 0)
-        val application = context.applicationContext as RecipeApplication
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             bottomBar = {
@@ -47,7 +45,6 @@ fun RecipesApp(
             },
             content = { innerPadding ->
                 RecipesNavHost(
-                    application = application,
                     deepLink = deepLinkIntent,
                     onDeepLink = onDeepLink,
                     navController = navController,
