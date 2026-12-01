@@ -42,9 +42,15 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests {
+            isReturnDefaultValues = true
+        }
+    }
 }
 
 dependencies {
+    implementation(libs.jetbrains.marketplace.bootstrap)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.dagger.hilt.android)
     ksp(libs.dagger.hilt.compiler)
@@ -82,6 +88,7 @@ dependencies {
     // Unit тесты (JVM)
     testImplementation(libs.junit)
     testImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.turbine)

@@ -17,4 +17,31 @@ class CategoryDtoTest {
         val result = dto.toUiModel()
         assertEquals("Завтраки", result.title)
     }
+
+    @Test
+    fun `mapper maps empty title correctly`() {
+        val dto = CategoryDto(
+            id = 1,
+            title = "",
+            description = "Утренние блюда",
+            imageUrl = "breakfast.jpg"
+        )
+        val result = dto.toUiModel()
+        assertEquals("Пустой заголовок", result.title)
+    }
+
+    @Test
+    fun `mapper preserves very long description`() {
+        val dto = CategoryDto(
+            id = 1,
+            title = "Завтраки",
+            description = "Утренние блюда",
+            imageUrl = "breakfast.jpg"
+        )
+        val result = dto.toUiModel()
+        val head = "BEGIN"
+        val tail = "END"
+        val longDescription = head + "x".repeat(10_000) + tail
+        assertEquals(longDescription, result.description)
+    }
 }
