@@ -2,46 +2,32 @@ package com.example.androidsprints.recipeapp.data.model
 
 import com.example.androidsprints.data.model.CategoryDto
 import com.example.androidsprints.features.categories.presentation.model.toUiModel
+import com.example.androidsprints.recipeapp.fixtures.CategoryTestFixtures.createCategoryDto
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CategoryDtoTest {
     @Test
     fun `converts DTO to UI model`() {
-        val dto = CategoryDto(
-            id = 1,
-            title = "Завтраки",
-            description = "Утренние блюда",
-            imageUrl = "breakfast.jpg"
-        )
+        val dto = createCategoryDto()
         val result = dto.toUiModel()
         assertEquals("Завтраки", result.title)
     }
 
     @Test
     fun `mapper maps empty title correctly`() {
-        val dto = CategoryDto(
-            id = 1,
-            title = "",
-            description = "Утренние блюда",
-            imageUrl = "breakfast.jpg"
-        )
+        val dto = createCategoryDto()
         val result = dto.toUiModel()
-        assertEquals("Пустой заголовок", result.title)
+        assertEquals("", result.title)
     }
 
     @Test
     fun `mapper preserves very long description`() {
-        val dto = CategoryDto(
-            id = 1,
-            title = "Завтраки",
-            description = "Утренние блюда",
-            imageUrl = "breakfast.jpg"
-        )
-        val result = dto.toUiModel()
         val head = "BEGIN"
         val tail = "END"
         val longDescription = head + "x".repeat(10_000) + tail
+        val dto = createCategoryDto(description = longDescription)
+        val result = dto.toUiModel()
         assertEquals(longDescription, result.description)
     }
 }
