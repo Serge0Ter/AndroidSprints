@@ -6,6 +6,7 @@ import com.example.androidsprints.data.database.RecipesDatabase
 import com.example.androidsprints.data.database.dao.CategoryDao
 import com.example.androidsprints.data.database.dao.RecipesDao
 import com.example.androidsprints.data.database.entity.CategoryEntity
+import com.example.androidsprints.data.model.CategoryDto
 import io.mockk.Runs
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
@@ -13,7 +14,10 @@ import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -24,7 +28,7 @@ import java.io.IOException
 class RecipesRepositoryImplTest {
 
     private val apiService = mockk<RecipeApiService>()
-    private val database = mockk<RecipesDatabase>()
+    private val database = mockk<RecipesDatabase>(relaxed = true)
     private val categoryDao = mockk<CategoryDao>()
     private val recipeDao = mockk<RecipesDao>()
 
@@ -64,7 +68,45 @@ class RecipesRepositoryImplTest {
             assertEquals(1, categories.size)
             assertEquals("Завтраки", categories[0].title)
             cancelAndIgnoreRemainingEvents()
+            runCurrent()
             coVerify { apiService.getCategories() }
+        }
+    }
+
+    @Test
+    fun `getCategories saves fresh categories from api to database`() = runTest {
+        val repository = RecipesRepositoryImpl(apiService, database, backgroundScope)
+        val dto = CategoryDto(
+            id = 1,
+            title = "Завтраки",
+            description = "Утренние блюда",
+            imageUrl = "breakfast.jpg"
+        )
+        // 1. база отдаёт что-то (пусть пустой список — кэш пуст)
+        every { categoryDao.getAllCategories() } returns flowOf(emptyList())
+
+        // 2. сеть отвечает УСПЕШНО — вернуть список из одного CategoryDto
+        coEvery { apiService.getCategories() } returns listOf(dto)
+
+        // 3. база принимает запись
+        coEvery { categoryDao.insertCategories(any()) } just Runs
+
+        // 4. вызвать репозиторий и дождаться, пока фоновый launch отработает
+        repository.getCategories().first()
+        advanceUntilIdle()
+
+        // 5. проверить, что в базу ушли правильные данные
+        coVerify {
+            categoryDao.insertCategories(
+                listOf(
+                    CategoryEntity(
+                        id = 1,
+                        name = "Завтраки",            // title из DTO → name в entity
+                        description = "Утренние блюда",
+                        imageUrl = "breakfast.jpg"
+                    )
+                )
+            )
         }
     }
 }
