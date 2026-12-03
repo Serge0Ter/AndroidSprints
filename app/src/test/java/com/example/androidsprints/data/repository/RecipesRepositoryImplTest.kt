@@ -9,6 +9,7 @@ import com.example.androidsprints.data.database.entity.CategoryEntity
 import io.mockk.Runs
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -23,22 +24,14 @@ import java.io.IOException
 class RecipesRepositoryImplTest {
 
     private val apiService = mockk<RecipeApiService>()
-    private val database = mockk<RecipesDatabase>(relaxed = true)
+    private val database = mockk<RecipesDatabase>()
     private val categoryDao = mockk<CategoryDao>()
     private val recipeDao = mockk<RecipesDao>()
-    private lateinit var repository: RecipesRepositoryImpl
 
     @Before
     fun setup() {
         every { database.categoryDao() } returns categoryDao
         every { database.recipesDao() } returns recipeDao
-        runTest {
-            repository = RecipesRepositoryImpl(
-                apiService,
-                database,
-                backgroundScope
-            )
-        }
     }
 
     @After
@@ -48,6 +41,11 @@ class RecipesRepositoryImplTest {
 
     @Test
     fun `getCategories emits categories from database`() = runTest {
+        val repository = RecipesRepositoryImpl(
+            apiService,
+            database,
+            backgroundScope
+        )
         every { categoryDao.getAllCategories() } returns flowOf(
             listOf(
                 CategoryEntity(
@@ -66,6 +64,7 @@ class RecipesRepositoryImplTest {
             assertEquals(1, categories.size)
             assertEquals("Завтраки", categories[0].title)
             cancelAndIgnoreRemainingEvents()
+            coVerify { apiService.getCategories() }
         }
     }
 }

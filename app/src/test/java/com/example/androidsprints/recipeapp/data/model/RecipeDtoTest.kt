@@ -3,7 +3,7 @@ package com.example.androidsprints.recipeapp.data.model
 import com.example.androidsprints.core.utils.Constants
 import com.example.androidsprints.features.recipes.presentation.model.toUiModel
 import com.example.androidsprints.recipeapp.fixtures.RecipeTestFixtures.createRecipeDto
-import junit.framework.TestCase.assertEquals
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class RecipeDtoTest {
