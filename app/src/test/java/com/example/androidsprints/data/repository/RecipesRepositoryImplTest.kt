@@ -6,8 +6,10 @@ import com.example.androidsprints.data.database.RecipesDatabase
 import com.example.androidsprints.data.database.dao.CategoryDao
 import com.example.androidsprints.data.database.dao.RecipesDao
 import com.example.androidsprints.data.database.entity.CategoryEntity
-import com.example.androidsprints.data.database.entity.RecipeEntity
 import com.example.androidsprints.data.model.CategoryDto
+import com.example.androidsprints.data.model.IngredientDto
+import com.example.androidsprints.data.model.RecipeDto
+import com.example.androidsprints.data.model.toEntity
 import io.mockk.Runs
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
@@ -113,18 +115,19 @@ class RecipesRepositoryImplTest {
     @Test
     fun `getRecipesByCategory returns flow filtered by categoryId`() = runTest {
         val repository = RecipesRepositoryImpl(apiService, database, backgroundScope)
-
+        val dto = RecipeDto(
+            id = 1,
+            title = "Pasta Carbonara",
+            ingredients = listOf(
+                IngredientDto("200", "г", "Паста")
+            ),
+            method = listOf("Отварить пасту", "Смешать с соусом"),
+            imageUrl = "pasta.jpg"
+        )
         // база отдаёт один рецепт — для категории 5
         every { recipeDao.getRecipesByCategory(5) } returns flowOf(
             listOf(
-                RecipeEntity(
-                    id = 1,
-                    title = "Pasta Carbonara",
-                    categoryId = 5,
-                    ingredients = "200, г, Паста",
-                    method = "Отварить, Смешать",
-                    imageUrl = "pasta.jpg"
-                )
+                dto.toEntity(5)
             )
         )
 
