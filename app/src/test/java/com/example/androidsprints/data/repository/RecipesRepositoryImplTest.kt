@@ -6,6 +6,7 @@ import com.example.androidsprints.data.database.RecipesDatabase
 import com.example.androidsprints.data.database.dao.CategoryDao
 import com.example.androidsprints.data.database.dao.RecipesDao
 import com.example.androidsprints.data.database.entity.CategoryEntity
+import com.example.androidsprints.data.database.entity.RecipeEntity
 import com.example.androidsprints.data.model.CategoryDto
 import io.mockk.Runs
 import io.mockk.clearAllMocks
@@ -16,7 +17,6 @@ import io.mockk.just
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -93,7 +93,7 @@ class RecipesRepositoryImplTest {
 
         // 4. вызвать репозиторий и дождаться, пока фоновый launch отработает
         repository.getCategories().first()
-        advanceUntilIdle()
+        runCurrent()
 
         // 5. проверить, что в базу ушли правильные данные
         coVerify {
@@ -108,5 +108,37 @@ class RecipesRepositoryImplTest {
                 )
             )
         }
+    }
+
+    @Test
+    fun `getRecipesByCategory returns flow filtered by categoryId`() = runTest {
+        val repository = RecipesRepositoryImpl(apiService, database, backgroundScope)
+
+        // база отдаёт один рецепт — для категории 5
+        every { recipeDao.getRecipesByCategory(5) } returns flowOf(
+            listOf(
+                RecipeEntity(
+                    id = 1,
+                    title = "Pasta Carbonara",
+                    categoryId = 5,
+                    ingredients = "200, г, Паста",
+                    method = "Отварить, Смешать",
+                    imageUrl = "pasta.jpg"
+                )
+            )
+        )
+
+        coEvery { apiService.getRecipesByCategory(5) } throws IOException("Нет сети")
+        coEvery { recipeDao.insertRecipes(any()) } just Runs
+
+        repository.getRecipesByCategory(5).test {
+            val recipes = awaitItem()
+            assertEquals(1, recipes.size)
+            assertEquals("Pasta Carbonara", recipes[0].title)
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        runCurrent()
+        coVerify { apiService.getRecipesByCategory(5) }
     }
 }
