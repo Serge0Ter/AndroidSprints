@@ -16,7 +16,7 @@ class CategoryDtoTest {
 
     @Test
     fun `mapper maps empty title correctly`() {
-        val dto = createCategoryDto()
+        val dto = createCategoryDto(title = "")
         val result = dto.toUiModel()
         assertEquals("", result.title)
     }
