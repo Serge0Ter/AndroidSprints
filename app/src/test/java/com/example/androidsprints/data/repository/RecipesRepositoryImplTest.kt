@@ -12,14 +12,13 @@ import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 
 class RecipesRepositoryImplTest {
 
@@ -33,11 +32,13 @@ class RecipesRepositoryImplTest {
     fun setup() {
         every { database.categoryDao() } returns categoryDao
         every { database.recipesDao() } returns recipeDao
-        repository = RecipesRepositoryImpl(
-            apiService,
-            database,
-            CoroutineScope(Dispatchers.IO)
-        )
+        runTest {
+            repository = RecipesRepositoryImpl(
+                apiService,
+                database,
+                backgroundScope
+            )
+        }
     }
 
     @After
@@ -57,7 +58,7 @@ class RecipesRepositoryImplTest {
                 )
             )
         )
-        coEvery { apiService.getCategories() } returns emptyList()
+        coEvery { apiService.getCategories() } throws IOException("Нет сети")
         coEvery { categoryDao.insertCategories(any()) } just Runs
 
         repository.getCategories().test {

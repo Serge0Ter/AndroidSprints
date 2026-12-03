@@ -17,15 +17,15 @@ class RecipeDtoTest {
 
     @Test
     fun `prepends base url to relative imageUrl`() {
-        val dto = createRecipeDto(imageUrl = "https://example.com/pasta.jpg")
+        val dto = createRecipeDto(imageUrl = "pasta.jpg")
         val result = dto.toUiModel()
         assertEquals(Constants.IMAGES_BASE_URL + "pasta.jpg", result.imageUrl)
     }
 
     @Test
     fun `preserves full imageUrl starting with http`() {
-        val dto = createRecipeDto()
+        val dto = createRecipeDto(imageUrl = "https://example.com/pasta.jpg")
         val result = dto.toUiModel()
-        assertEquals(Constants.IMAGES_BASE_URL + "pasta.jpg", result.imageUrl)
+        assertEquals("https://example.com/pasta.jpg", result.imageUrl)
     }
 }

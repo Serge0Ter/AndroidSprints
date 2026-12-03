@@ -16,7 +16,6 @@ kotlin = "2.4.21"
 composeBom = "2026.09.00"
 lifecycleViewmodelKtx = "2.11.0"
 lifecycleViewmodelCompose = "2.11.0"
-marketplaceBootstrapVersion = "252.28539.149"
 navigationCompose = "2.10.2"
 kotlinxSerialization = "1.13.0"
 okhttpBom = "5.5.1"
@@ -44,7 +43,6 @@ dagger-hilt-android = { module = "com.google.dagger:hilt-android", version.ref =
 dagger-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hiltAndroid" }
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
-jetbrains-marketplace-bootstrap = { module = "com.jetbrains.intellij.marketplace:marketplace-bootstrap", version.ref = "marketplaceBootstrapVersion" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
