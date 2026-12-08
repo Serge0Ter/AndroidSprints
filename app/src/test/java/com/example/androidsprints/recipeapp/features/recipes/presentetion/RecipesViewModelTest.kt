@@ -1,4 +1,4 @@
-package com.example.androidsprints.recipeapp.features.recipes
+package com.example.androidsprints.recipeapp.features.recipes.presentetion
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
