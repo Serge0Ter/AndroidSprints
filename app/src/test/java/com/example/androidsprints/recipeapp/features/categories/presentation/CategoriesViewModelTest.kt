@@ -12,11 +12,13 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import okio.IOException
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -44,7 +46,6 @@ class CategoriesViewModelTest {
     fun `loads categories from repository`() = runTest {
         every { repository.getCategories() } returns flowOf(createCategoryDtoList())
         val viewModel = CategoriesViewModel(repository)
-        viewModel.loadCategories()
         viewModel.uiState.test {
             val state = awaitItem()
             assertEquals(createCategoryDtoList().size, state.categories.size)
@@ -56,6 +57,7 @@ class CategoriesViewModelTest {
 
     @Test
     fun `shows empty list when repository returns no data`() = runTest {
+        every { repository.getCategories() } returns flowOf(emptyList())
         val viewModel = CategoriesViewModel(repository)
         viewModel.uiState.test {
             val state = awaitItem()
@@ -67,12 +69,14 @@ class CategoriesViewModelTest {
 
     @Test
     fun `shows error when repository throws`() = runTest {
+        every { repository.getCategories() } returns flow { throw IOException("boom") }
         every { repository.getCategories() } returns flowOf(emptyList())
         val viewModel = CategoriesViewModel(repository)
         viewModel.uiState.test {
             val state = awaitItem()
             assertTrue(state.categories.isEmpty())
             assertFalse(state.isError)
+            assertTrue(state.isError)
             cancelAndIgnoreRemainingEvents()
         }
         verify(exactly = 1) { repository.getCategories() }
