@@ -70,12 +70,10 @@ class CategoriesViewModelTest {
     @Test
     fun `shows error when repository throws`() = runTest {
         every { repository.getCategories() } returns flow { throw IOException("boom") }
-        every { repository.getCategories() } returns flowOf(emptyList())
         val viewModel = CategoriesViewModel(repository)
         viewModel.uiState.test {
             val state = awaitItem()
             assertTrue(state.categories.isEmpty())
-            assertFalse(state.isError)
             assertTrue(state.isError)
             cancelAndIgnoreRemainingEvents()
         }
