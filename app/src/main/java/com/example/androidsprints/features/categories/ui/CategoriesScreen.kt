@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -21,6 +22,7 @@ import com.example.androidsprints.R
 import com.example.androidsprints.core.ui.EmptyMessage
 import com.example.androidsprints.core.ui.ErrorMessage
 import com.example.androidsprints.core.ui.ScreenHeader
+import com.example.androidsprints.features.categories.presentation.CategoriesUiState
 import com.example.androidsprints.features.categories.presentation.CategoriesViewModel
 import com.example.androidsprints.ui.theme.Dimens
 
@@ -31,6 +33,22 @@ fun CategoriesScreen(
 ) {
     val viewModel: CategoriesViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val retry = viewModel::loadCategories
+    CategoriesContent(
+        uiState = uiState,
+        onRetry = retry,
+        onCategoryClick = onCategoryClick,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun CategoriesContent(
+    uiState: CategoriesUiState,
+    onRetry: () -> Unit,
+    onCategoryClick: (Int, String, String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier = modifier) {
         ScreenHeader(
             imagePainter = painterResource(id = R.drawable.categories),
@@ -43,18 +61,24 @@ fun CategoriesScreen(
                 .fillMaxSize()
         ) {
             when {
-                uiState.isLoading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                uiState.isLoading -> CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .testTag("loading_indicator")
+                )
 
                 uiState.isError -> ErrorMessage(
                     message = stringResource(R.string.errorMessageCategory),
-                    onRetry = viewModel::loadCategories,
-                    modifier = Modifier.align(Alignment.Center)
+                    onRetry = onRetry,
+                    modifier = Modifier.align(Alignment.Center).testTag("error_message")
                 )
 
                 uiState.categories.isEmpty() ->
                     EmptyMessage(
                         text = stringResource(R.string.categories_empty),
-                        modifier = Modifier.align(Alignment.Center),
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .testTag("empty_state"),
                     )
 
                 else -> LazyVerticalGrid(
