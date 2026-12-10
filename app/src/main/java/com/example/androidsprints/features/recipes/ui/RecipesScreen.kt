@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.rememberAsyncImagePainter
@@ -23,25 +24,36 @@ import com.example.androidsprints.core.ui.EmptyMessage
 import com.example.androidsprints.core.ui.ErrorMessage
 import com.example.androidsprints.core.ui.ScreenHeader
 import com.example.androidsprints.features.recipes.presentation.RecipesViewModel
+import com.example.androidsprints.features.recipes.presentation.model.RecipesUiState
 import com.example.androidsprints.ui.theme.Dimens
 
 @Composable
 fun RecipesScreen(
-    viewModel: RecipesViewModel,
-    onRecipeClick: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    viewModel: RecipesViewModel, onRecipeClick: (Int) -> Unit, modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val retry = viewModel::loadRecipe
+    RecipesContent(
+        uiState = uiState,
+        onRecipeClick = onRecipeClick,
+        onRetry = retry,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun RecipesContent(
+    uiState: RecipesUiState,
+    onRecipeClick: (Int) -> Unit,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(modifier = modifier) {
         ScreenHeader(
             imagePainter = rememberAsyncImagePainter(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(uiState.image)
-                    .crossfade(true)
-                    .build()
-            ),
-            contentDescription = stringResource(R.string.recipes),
-            title = uiState.title
+                model = ImageRequest.Builder(LocalContext.current).data(uiState.image)
+                    .crossfade(true).build()
+            ), contentDescription = stringResource(R.string.recipes), title = uiState.title
         )
         Box(
             modifier = Modifier
@@ -49,16 +61,21 @@ fun RecipesScreen(
                 .fillMaxSize()
         ) {
             when {
-                uiState.isLoading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                uiState.isLoading -> CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .testTag("loading_indicator")
+                )
+
                 uiState.isError -> ErrorMessage(
                     message = stringResource(R.string.errorMessageRecipe),
-                    onRetry = viewModel::loadRecipe,
-                    modifier = Modifier.align(Alignment.Center)
+                    onRetry = onRetry,
+                    modifier = Modifier.align(Alignment.Center).testTag("error_message")
                 )
 
                 uiState.isEmpty -> EmptyMessage(
                     text = stringResource(R.string.recipes_empty),
-                    modifier = Modifier.align(Alignment.Center),
+                    modifier = Modifier.align(Alignment.Center).testTag("empty_state"),
                 )
 
                 else -> {
@@ -69,8 +86,7 @@ fun RecipesScreen(
                     ) {
                         items(uiState.recipes, key = { it.id }) { recipe ->
                             RecipeItem(
-                                recipe = recipe,
-                                onClick = onRecipeClick
+                                recipe = recipe, onClick = onRecipeClick
                             )
                         }
                     }
