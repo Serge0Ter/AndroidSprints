@@ -16,7 +16,7 @@ import com.example.androidsprints.data.database.entity.RecipeEntity
 )
 abstract class RecipesDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
-    abstract fun recipesDao(): RecipesDao
+    abstract fun recipeDao(): RecipesDao
 
     companion object {
         @Volatile
