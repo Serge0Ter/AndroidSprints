@@ -17,11 +17,13 @@ import io.mockk.coVerify
 import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
@@ -70,8 +72,10 @@ class RecipesRepositoryIntegrationTest {
                 imageUrl = "breakfast.jpg"
             )
         )
-        val loaded = withTimeout(5_000.milliseconds) {
-            repository.getCategories().first { it.isNotEmpty() }
+        val loaded = withContext(Dispatchers.IO) {
+            withTimeout(5_000.milliseconds) {
+                repository.getCategories().first { it.isNotEmpty() }
+            }
         }
 
         assertEquals(1, loaded.size)

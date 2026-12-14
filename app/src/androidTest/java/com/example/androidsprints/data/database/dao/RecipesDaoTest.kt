@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.androidsprints.data.database.RecipesDatabase
 import com.example.androidsprints.data.database.entity.CategoryEntity
+import com.example.androidsprints.data.database.entity.RecipeEntity
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.flow.first
@@ -66,9 +67,28 @@ class RecipesDaoTest {
 
     @Test
     fun getRecipesByCategoryReturnsCorrectItems() = runTest {
-
+        val recipes = listOf(
+            RecipeEntity(
+                id = 1,
+                title = "",
+                categoryId = 1,
+                ingredients = "",
+                method = "",
+                imageUrl = ""
+            ),
+            RecipeEntity(
+                id = 1,
+                title = "",
+                categoryId = 2,
+                ingredients = "",
+                method = "",
+                imageUrl = ""
+            ),
+        )
+        recipeDao.insertRecipes(recipes)
         val retrieved = recipeDao.getRecipesByCategory(1).first()
         assertEquals(1, retrieved[0].id)
+        assertEquals(1, retrieved.size)
     }
 
     @Test
