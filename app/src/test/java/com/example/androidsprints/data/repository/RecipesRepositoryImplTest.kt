@@ -37,7 +37,7 @@ class RecipesRepositoryImplTest {
     @Before
     fun setup() {
         every { database.categoryDao() } returns categoryDao
-        every { database.recipesDao() } returns recipeDao
+        every { database.recipeDao() } returns recipeDao
     }
 
     @After

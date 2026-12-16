@@ -23,7 +23,7 @@ class RecipesRepositoryImpl @Inject constructor(
     @IoScope private val externalScope: CoroutineScope
 ) : RecipesRepository {
     private val categoryDao = database.categoryDao()
-    private val recipeDao = database.recipesDao()
+    private val recipeDao = database.recipeDao()
 
     override fun getCategories(): Flow<List<CategoryDto>> {
         externalScope.launch {

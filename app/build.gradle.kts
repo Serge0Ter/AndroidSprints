@@ -87,13 +87,20 @@ dependencies {
 
     // Unit тесты (JVM)
     testImplementation(libs.junit)
-    testImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.turbine)
-
+    testImplementation(libs.mockwebserver)
     // Android UI тесты
+    androidTestImplementation(libs.mockwebserver)
+    androidTestImplementation(libs.room.testing)
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.dagger.hilt.compiler)
+    androidTestImplementation(libs.mockk.android)
+    androidTestImplementation(libs.coroutines.test)
+    androidTestImplementation(libs.turbine)
+
 //    androidTestImplementation(libs.androidx.junit)
 //    androidTestImplementation(libs.androidx.runner)
 //    androidTestImplementation(libs.androidx.rules)
