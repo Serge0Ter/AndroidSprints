@@ -77,7 +77,7 @@ class RecipesDaoTest {
                 imageUrl = ""
             ),
             RecipeEntity(
-                id = 1,
+                id = 2,
                 title = "",
                 categoryId = 2,
                 ingredients = "",

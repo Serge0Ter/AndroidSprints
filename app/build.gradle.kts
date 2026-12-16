@@ -89,11 +89,11 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     testImplementation(libs.mockk)
-//    testImplementation(libs.coroutines.test)
+    testImplementation(libs.coroutines.test)
     testImplementation(libs.turbine)
-
+    testImplementation(libs.mockwebserver)
     // Android UI тесты
-    androidTestImplementation(libs.mockwebserver)
+//    androidTestImplementation(libs.mockwebserver)
     androidTestImplementation(libs.room.testing)
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.dagger.hilt.compiler)

@@ -1,6 +1,5 @@
 package com.example.androidsprints.core.network.api
 
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.androidsprints.data.model.CategoryDto
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.test.runTest
@@ -12,10 +11,8 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 import retrofit2.Retrofit
 
-@RunWith(AndroidJUnit4::class)
 class RecipeApiServiceTest {
 
     private lateinit var mockWebServer: MockWebServer
