@@ -93,7 +93,7 @@ dependencies {
     testImplementation(libs.turbine)
     testImplementation(libs.mockwebserver)
     // Android UI тесты
-//    androidTestImplementation(libs.mockwebserver)
+    androidTestImplementation(libs.mockwebserver)
     androidTestImplementation(libs.room.testing)
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.dagger.hilt.compiler)

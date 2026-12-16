@@ -70,7 +70,7 @@ class RecipesDaoTest {
         val recipes = listOf(
             RecipeEntity(
                 id = 1,
-                title = "",
+                title = "Блины",
                 categoryId = 1,
                 ingredients = "",
                 method = "",
@@ -78,17 +78,22 @@ class RecipesDaoTest {
             ),
             RecipeEntity(
                 id = 2,
-                title = "",
+                title = "Борщ",
                 categoryId = 2,
                 ingredients = "",
                 method = "",
                 imageUrl = ""
             ),
         )
+        categoryDao.insertCategories(
+            listOf(
+                CategoryEntity(id = 1, name = "Завтраки", description = "", imageUrl = ""),
+                CategoryEntity(id = 2, name = "Обеды", description = "", imageUrl = "")
+            )
+        )
         recipeDao.insertRecipes(recipes)
         val retrieved = recipeDao.getRecipesByCategory(1).first()
-        assertEquals(1, retrieved[0].id)
-        assertEquals(1, retrieved.size)
+        assertEquals(listOf(1), retrieved.map { it.id })
     }
 
     @Test
