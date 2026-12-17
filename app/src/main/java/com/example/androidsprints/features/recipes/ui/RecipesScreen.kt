@@ -48,7 +48,7 @@ fun RecipesContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier) {
+    Column(modifier = modifier.testTag("recipes_screen")) {
         ScreenHeader(
             imagePainter = rememberAsyncImagePainter(
                 model = ImageRequest.Builder(LocalContext.current).data(uiState.image)
