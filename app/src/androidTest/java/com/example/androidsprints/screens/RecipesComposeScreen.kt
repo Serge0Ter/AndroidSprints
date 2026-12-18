@@ -11,4 +11,5 @@ class RecipesComposeScreen(semanticsProvider: SemanticsNodeInteractionsProvider)
     ) {
     val loadingIndicator: KNode = child { hasTestTag("loading_indicator") }
     val emptyState: KNode = child { hasTestTag("empty_state") }
+    val recipeGrid: KNode = child { hasTestTag("recipes_grid") }
 }

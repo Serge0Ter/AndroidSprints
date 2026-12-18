@@ -1,7 +1,6 @@
 package com.example.androidsprints.features.categories.ui
 
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.androidsprints.MainActivity
 import com.example.androidsprints.screens.CategoriesComposeScreen
@@ -34,7 +33,7 @@ class CategoriesE2ETest : TestCase(
     fun clickingCategoryOpensRecipesScreen() = run {
         step("Дождаться загрузки категорий") {
             onComposeScreen<CategoriesComposeScreen>(composeTestRule) {
-                categoriesGrid { isDisplayed() }
+                categoriesGrid { assertIsDisplayed() }
             }
         }
         step("Нажать на первую категорию") {
@@ -44,7 +43,7 @@ class CategoriesE2ETest : TestCase(
         }
         step("Проверить что открылся экран рецептов") {
             onComposeScreen<RecipesComposeScreen>(composeTestRule) {
-                loadingIndicator { assertIsDisplayed() }
+                recipeGrid { assertIsDisplayed() }
             }
         }
     }
