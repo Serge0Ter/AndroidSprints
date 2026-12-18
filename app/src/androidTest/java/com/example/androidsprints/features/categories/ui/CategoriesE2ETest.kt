@@ -38,7 +38,7 @@ class CategoriesE2ETest : TestCase(
         }
         step("Нажать на первую категорию") {
             onComposeScreen<CategoriesComposeScreen>(composeTestRule) {
-                categoryItem { performClick() }
+                clickFirstCategory()
             }
         }
         step("Проверить что открылся экран рецептов") {
