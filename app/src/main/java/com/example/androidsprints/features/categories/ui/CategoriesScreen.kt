@@ -49,7 +49,7 @@ fun CategoriesContent(
     onCategoryClick: (Int, String, String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(modifier = modifier.testTag("categories_screen")) {
         ScreenHeader(
             imagePainter = painterResource(id = R.drawable.categories),
             contentDescription = stringResource(R.string.categories),
@@ -70,7 +70,9 @@ fun CategoriesContent(
                 uiState.isError -> ErrorMessage(
                     message = stringResource(R.string.errorMessageCategory),
                     onRetry = onRetry,
-                    modifier = Modifier.align(Alignment.Center).testTag("error_message")
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .testTag("error_message")
                 )
 
                 uiState.categories.isEmpty() ->
@@ -82,7 +84,9 @@ fun CategoriesContent(
                     )
 
                 else -> LazyVerticalGrid(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .testTag("categories_grid"),
                     columns = GridCells.Fixed(2),
                     contentPadding = PaddingValues(Dimens.PaddingMain),
                     horizontalArrangement = Arrangement.spacedBy(Dimens.PaddingMain),

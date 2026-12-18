@@ -48,7 +48,7 @@ fun RecipesContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier) {
+    Column(modifier = modifier.testTag("recipes_screen")) {
         ScreenHeader(
             imagePainter = rememberAsyncImagePainter(
                 model = ImageRequest.Builder(LocalContext.current).data(uiState.image)
@@ -70,17 +70,23 @@ fun RecipesContent(
                 uiState.isError -> ErrorMessage(
                     message = stringResource(R.string.errorMessageRecipe),
                     onRetry = onRetry,
-                    modifier = Modifier.align(Alignment.Center).testTag("error_message")
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .testTag("error_message")
                 )
 
                 uiState.isEmpty -> EmptyMessage(
                     text = stringResource(R.string.recipes_empty),
-                    modifier = Modifier.align(Alignment.Center).testTag("empty_state"),
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .testTag("empty_state"),
                 )
 
                 else -> {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .testTag("recipes_grid"),
                         contentPadding = PaddingValues(Dimens.PaddingMain),
                         verticalArrangement = Arrangement.spacedBy(Dimens.PaddingMedium)
                     ) {

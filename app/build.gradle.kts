@@ -101,6 +101,10 @@ dependencies {
     androidTestImplementation(libs.coroutines.test)
     androidTestImplementation(libs.turbine)
 
+    androidTestImplementation(libs.kaspresso)
+    androidTestImplementation(libs.kaspresso.compose)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
 //    androidTestImplementation(libs.androidx.junit)
 //    androidTestImplementation(libs.androidx.runner)
 //    androidTestImplementation(libs.androidx.rules)

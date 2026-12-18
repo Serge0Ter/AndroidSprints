@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import com.example.androidsprints.core.ui.ImageNetwork
 import com.example.androidsprints.features.categories.presentation.model.CategoryUiModel
@@ -25,7 +26,7 @@ fun CategoryItem(
     onClick: () -> Unit
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().testTag("category_item"),
         shape = RoundedCornerShape(Dimens.RoundedCorner8),
         onClick = onClick,
         elevation = CardDefaults.cardElevation(
